@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madam Ayu — Ayushafiza Binti Zulkifly</title>
+
+  <!-- Google Fonts: Playfair Display (Serif), Plus Jakarta Sans (Sans), Caveat (Handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            charcoal: '#1E1E1E',
+            slateMuted: '#555555',
+            pastelPeach: '#FCEEE9',
+            pastelBlue: '#EBF3FA',
+            pastelSage: '#E6EFEA',
+            pastelSand: '#F5EFE6',
+            accentTerracotta: '#D98A5F',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(30, 30, 30, 0.06)',
+            float: '0 18px 40px -12px rgba(30, 30, 30, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E1E1E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animasi lembut untuk lencana terapung */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 5.5s ease-in-out 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pastelPeach selection:text-charcoal">
+
+  <!-- ==================== 1. NAVIGASI UTAMA (HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-black/[0.04] transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
+      
+      <!-- Logo / Nama Jenama -->
+      <a href="#utama" class="text-2xl sm:text-[26px] font-bold tracking-tight text-charcoal flex items-center">
+        Madam Ayu<span class="text-accentTerracotta">.</span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+        <a href="#utama" class="px-4 py-2 rounded-full text-sm font-medium bg-pastelPeach/80 text-charcoal transition-colors">
+          Utama
+        </a>
+        <a href="#tentang" class="px-4 py-2 rounded-full text-sm font-medium text-slateMuted hover:text-charcoal hover:bg-black/[0.03] transition-colors">
+          Tentang Saya
+        </a>
+        <a href="#kepakaran" class="px-4 py-2 rounded-full text-sm font-medium text-slateMuted hover:text-charcoal hover:bg-black/[0.03] transition-colors">
+          Minat & Kemahiran
+        </a>
+        <a href="#projek" class="px-4 py-2 rounded-full text-sm font-medium text-slateMuted hover:text-charcoal hover:bg-black/[0.03] transition-colors">
+          Hasil Kerja
+        </a>
+        <a href="#hubungi" class="px-4 py-2 rounded-full text-sm font-medium text-slateMuted hover:text-charcoal hover:bg-black/[0.03] transition-colors">
+          Hubungi
+        </a>
+      </nav>
+
+      <!-- Butang CTA Kanan & Toggle Mudah Alih -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://wa.me/60132891984"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 bg-charcoal hover:bg-black text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all shadow-sm hover:shadow-md active:scale-95"
+        >
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp Saya</span>
+        </a>
+
+        <!-- Butang Menu Mudah Alih -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Buka Menu"
+          class="md:hidden p-2.5 rounded-full bg-white border border-black/10 text-charcoal hover:bg-pastelPeach/40 transition-colors"
+        >
+          <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mudah Alih (Drawer) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-black/5 px-6 pt-3 pb-6 space-y-2 shadow-soft">
+      <a href="#utama" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-pastelPeach/60 text-charcoal">Utama</a>
+      <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slateMuted hover:bg-cream">Tentang Saya</a>
+      <a href="#kepakaran" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slateMuted hover:bg-cream">Minat & Kemahiran</a>
+      <a href="#projek" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slateMuted hover:bg-cream">Hasil Kerja</a>
+      <a href="#hubungi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slateMuted hover:bg-cream">Hubungi</a>
+      <div class="pt-2">
+        <a
+          href="https://wa.me/60132891984"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="toggleMobileMenu();"
+          class="w-full flex items-center justify-center gap-2 bg-charcoal text-white text-sm font-medium px-5 py-3 rounded-full"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp Saya</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="utama" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+    <!-- Bentuk Organik Latar Belakang Kanan Atas -->
+    <div class="hidden lg:block absolute top-0 right-0 w-[38%] h-[85%] bg-pastelSand/70 rounded-bl-[140px] -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Kolum Kiri: Pengenalan & CTA -->
+        <div class="lg:col-span-6 space-y-6 text-left">
+          <!-- Eyebrow Badge -->
+          <div class="inline-flex items-center gap-3">
+            <span class="bg-pastelPeach text-charcoal text-[11px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full">
+              HAI, SAYA MADAM AYU
+            </span>
+            <span class="w-8 h-[1.5px] bg-charcoal/40"></span>
+          </div>
+
+          <!-- Tajuk Utama Serif + Garis Lakaran Tangan -->
+          <div class="relative inline-block">
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-charcoal leading-[1.12] tracking-tight">
+              Ayushafiza Binti Zulkifly
+            </h1>
+            <!-- Garis Beralun SVG di bawah nama -->
+            <svg class="w-36 sm:w-44 h-3.5 text-accentTerracotta mt-1.5 ml-auto" viewBox="0 0 180 14" fill="none">
+              <path d="M2 10C18 3 32 12 48 6C64 0 78 12 94 6C110 0 124 12 140 6C156 0 168 9 178 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Sub-Tajuk dengan Aksara Tulisan Tangan -->
+          <h2 class="text-xl sm:text-2xl lg:text-[26px] font-semibold text-charcoal leading-snug">
+            Dikenali sebagai
+            <span class="font-hand text-3xl sm:text-4xl font-bold text-accentTerracotta px-1">
+              Madam Ayu
+            </span>
+            — Peneroka Teknologi & AI.
+          </h2>
+
+          <!-- Penerangan Ringkas (Teks Pengguna) -->
+          <p class="text-slateMuted text-base sm:text-[17px] leading-relaxed max-w-xl">
+            Saya suka mencuba perkara baharu, terutamanya yang berkaitan dengan teknologi, AI dan aplikasi digital. Selain itu, saya juga berminat dengan alam sekitar dan tanaman, cuma tidak pandai berkebun.
+          </p>
+
+          <!-- Butang Tindakan (Pills) -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="https://wa.me/60132891984"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 bg-charcoal hover:bg-black text-white text-sm sm:text-[15px] font-medium px-7 py-3.5 rounded-full transition-all shadow-sm hover:shadow-md active:scale-95"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Hubungi di WhatsApp</span>
+            </a>
+
+            <a
+              href="mailto:ayushafizaz@gmail.com"
+              class="inline-flex items-center gap-2.5 bg-white hover:bg-pastelPeach/40 text-charcoal border border-black/10 text-sm sm:text-[15px] font-medium px-6 py-3.5 rounded-full transition-all shadow-soft active:scale-95"
+            >
+              <span class="w-6 h-6 rounded-full bg-pastelPeach text-charcoal flex items-center justify-center">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              </span>
+              <span>Hantar Emel</span>
+            </a>
+          </div>
+
+          <!-- Status Ketersediaan & Link Pantas -->
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2.5 bg-white/80 px-4 py-2 rounded-full border border-black/5">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span class="text-xs font-medium text-charcoal leading-tight">
+                Terbuka untuk berkongsi ilmu & idea baharu
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolum Kanan: Potret Placeholder + Lencana Terapung + Doodle -->
+        <div class="lg:col-span-6 relative flex justify-center items-center mt-4 lg:mt-0">
+          
+          <!-- Nota Doodle Kiri Atas Potret -->
+          <div class="hidden sm:flex flex-col items-center absolute -top-4 left-2 xl:left-6 z-20 -rotate-6 select-none">
+            <p class="font-hand text-xl text-slateMuted leading-tight text-center">
+              Teroka Teknologi,<br />Kongsi Manfaat
+            </p>
+            <svg class="w-10 h-10 text-accentTerracotta mt-1" viewBox="0 0 50 50" fill="none">
+              <path d="M12 6C10 22 22 34 40 36M40 36L33 30M40 36L32 42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Bekas Gambar Potret dengan Latar Pastel Lembut -->
+          <div class="relative w-full max-w-[430px] sm:max-w-[460px]">
+            <!-- Bentuk Pastel Bulat di Belakang -->
+            <div class="absolute -bottom-4 -left-4 w-44 h-44 bg-pastelSage rounded-full -z-10"></div>
+            <div class="absolute -top-4 -right-4 w-40 h-40 bg-pastelPeach rounded-full -z-10"></div>
+
+            <!-- Bingkai Gambar Utama (Placeholder) -->
+            <div class="rounded-[36px] overflow-hidden bg-pastelSand border-4 border-white shadow-float aspect-[4/4.4] relative flex items-center justify-center">
+              <img
+                src="https://raw.githubusercontent.com/MadamAyu/Gambar_Ayu/refs/heads/main/Madam%20Ayu.png"
+                alt="Foto Profil Madam Ayu"
+                onerror="this.src='https://placehold.co/600x660/F5EFE6/1E1E1E?text=Foto+Profil+Madam+Ayu'"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            <!-- Lencana Terapung 1: Minat Utama (Kiri Bawah) -->
+            <div class="animate-float absolute bottom-6 -left-3 sm:-left-8 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-float border border-black/5">
+              <div class="flex items-center gap-2 text-accentTerracotta mb-1">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span class="text-xs font-bold uppercase tracking-wider text-charcoal">Fokus</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slateMuted font-medium">Teknologi, AI &<br />Aplikasi Digital</p>
+            </div>
+
+            <!-- Lencana Terapung 2: Minat Kedua (Kanan Atas) -->
+            <div class="animate-float-delayed absolute top-8 -right-3 sm:-right-7 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-float border border-black/5">
+              <!-- Lakaran Mahkota Kecil -->
+              <svg class="w-5 h-5 text-charcoal absolute -top-3.5 -right-2" viewBox="0 0 24 24" fill="none">
+                <path d="M4 16L7 8M12 15L14 6M18 17L21 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div class="flex items-center gap-2 text-emerald-700 mb-1">
+                <i data-lucide="sprout" class="w-4 h-4"></i>
+                <span class="text-xs font-bold uppercase tracking-wider text-charcoal">Minat</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slateMuted font-medium">Alam Sekitar<br />& Tanaman</p>
+            </div>
+
+            <!-- Nota Doodle Kanan Bawah -->
+            <div class="hidden sm:block absolute -bottom-6 right-2 rotate-6 select-none">
+              <p class="font-hand text-lg text-slateMuted leading-tight">
+                Belajar, Cuba,<br />Kongsi Ilmu ♡
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BAHAGIAN TENTANG SAYA (ABOUT ME) ==================== -->
+  <section id="tentang" class="bg-white py-20 lg:py-24 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Kolum 1: Ruang Foto Kedua (Placeholder) -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative w-64 sm:w-72">
+            <!-- Aksen Belakang Sage -->
+            <div class="absolute -bottom-3 -left-3 w-full h-full bg-pastelSage rounded-[32px] -z-0"></div>
+            
+            <!-- Garis Lakaran Tangan di Kiri & Kanan Foto -->
+            <svg class="w-6 h-8 text-charcoal absolute top-10 -left-5 z-20" viewBox="0 0 24 32" fill="none">
+              <path d="M18 4L6 10M18 16L4 16M18 28L6 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="w-6 h-8 text-charcoal absolute top-10 -right-5 z-20" viewBox="0 0 24 32" fill="none">
+              <path d="M6 4L18 10M6 16L20 16M6 28L18 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+
+            <div class="relative z-10 rounded-[28px] overflow-hidden bg-pastelSand aspect-square border-4 border-white shadow-soft">
+              <img
+                src="https://raw.githubusercontent.com/MadamAyu/Gambar_Ayu/refs/heads/main/Madam%20Ayu.png"
+                alt="Foto Profil Madam Ayu"
+                onerror="this.src='https://placehold.co/500x500/E6EFEA/1E1E1E?text=Foto+Santai+Madam+Ayu'"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolum 2: Cerita Ringkas Tentang Saya -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-3">
+            <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-slateMuted">
+              TENTANG SAYA
+            </span>
+            <span class="w-8 h-[1.5px] bg-charcoal/30"></span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+            Cerita Ringkas Tentang Saya
+          </h2>
+
+          <div class="space-y-3 text-slateMuted text-[15px] sm:text-base leading-relaxed">
+            <p>
+              Saya seorang yang suka belajar dan mencuba sesuatu yang baharu, walaupun kadangkala perlu mencuba beberapa kali sebelum berjaya. Saya percaya sesiapa sahaja boleh mempelajari teknologi, asalkan mempunyai minat, peluang dan panduan yang sesuai.
+            </p>
+            <p>
+              Saya juga suka berkongsi perkara yang saya pelajari dengan orang lain. Bagi saya, sesuatu yang kita anggap kecil mungkin memberi manfaat kepada orang lain. Apabila ada masa lapang, saya suka melihat tanaman, membaca dan meneroka idea baharu.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolum 3: Pengalaman / Pencapaian Sebenar + Nota Doodle -->
+        <div class="lg:col-span-3 relative space-y-5 lg:pl-4">
+          <div class="bg-cream rounded-3xl p-6 border border-black/[0.04] space-y-4">
+            <div class="w-12 h-12 rounded-full bg-pastelSage flex items-center justify-center text-charcoal">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-slateMuted mb-1.5">
+                PENGALAMAN & PENCAPAIAN
+              </p>
+              <p class="text-sm font-medium text-charcoal leading-relaxed">
+                Masih belajar dan mencuba cara baharu menggunakan teknologi dalam kehidupan seharian.
+              </p>
+            </div>
+          </div>
+
+          <!-- Nota Doodle Bawah Kiri Kolum -->
+          <div class="hidden xl:flex items-center gap-1 pt-2 -ml-6 select-none -rotate-6">
+            <p class="font-hand text-lg text-slateMuted leading-none text-center">
+              Terus Belajar<br />Setiap Hari
+            </p>
+            <svg class="w-6 h-6 text-accentTerracotta" viewBox="0 0 24 24" fill="none">
+              <path d="M4 18C10 18 16 14 18 6M18 6L13 8M18 6L20 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. KEMAHIRAN & PERKARA YANG SAYA SUKA BUAT ==================== -->
+  <section id="kepakaran" class="py-20 lg:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      
+      <!-- Tajuk Bahagian -->
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-slateMuted mb-2">
+          MINAT & KEPAKARAN
+        </p>
+        <div class="relative inline-block">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+            Kemahiran & Perkara yang Saya Suka Buat
+          </h2>
+          <!-- Percikan Garis Lakaran Tangan -->
+          <svg class="w-6 h-6 text-accentTerracotta absolute -top-2 -right-7" viewBox="0 0 24 24" fill="none">
+            <path d="M4 14L12 4M9 17L19 10M12 20L20 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Grid 3 Kad Pastel Seimbang -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Kad 1: Soft Peach -->
+        <div class="group bg-pastelPeach rounded-3xl p-7 sm:p-8 flex flex-col justify-between min-h-[240px] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white/80 flex items-center justify-center text-charcoal mb-6 shadow-xs">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-bold text-charcoal leading-snug">
+              Mengajar dan berkongsi ilmu
+            </h3>
+          </div>
+          <div class="flex justify-end mt-6">
+            <a
+              href="https://wa.me/60132891984"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Berhubung mengenai mengajar dan berkongsi ilmu"
+              class="w-10 h-10 rounded-full bg-white text-charcoal flex items-center justify-center shadow-xs group-hover:bg-charcoal group-hover:text-white transition-colors"
+            >
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kad 2: Soft Blue -->
+        <div class="group bg-pastelBlue rounded-3xl p-7 sm:p-8 flex flex-col justify-between min-h-[240px] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white/80 flex items-center justify-center text-charcoal mb-6 shadow-xs">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-bold text-charcoal leading-snug">
+              Menggunakan AI untuk membantu tugasan harian
+            </h3>
+          </div>
+          <div class="flex justify-end mt-6">
+            <a
+              href="https://wa.me/60132891984"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Berhubung mengenai penggunaan AI"
+              class="w-10 h-10 rounded-full bg-white text-charcoal flex items-center justify-center shadow-xs group-hover:bg-charcoal group-hover:text-white transition-colors"
+            >
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kad 3: Soft Sage -->
+        <div class="group bg-pastelSage rounded-3xl p-7 sm:p-8 flex flex-col justify-between min-h-[240px] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white/80 flex items-center justify-center text-charcoal mb-6 shadow-xs">
+              <i data-lucide="leaf" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-bold text-charcoal leading-snug">
+              Membaca dan belajar tentang alam sekitar
+            </h3>
+          </div>
+          <div class="flex justify-end mt-6">
+            <a
+              href="https://wa.me/60132891984"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Berhubung mengenai alam sekitar"
+              class="w-10 h-10 rounded-full bg-white text-charcoal flex items-center justify-center shadow-xs group-hover:bg-charcoal group-hover:text-white transition-colors"
+            >
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. HASIL KERJA, PRODUK ATAU PROJEK ==================== -->
+  <section id="projek" class="py-20 lg:py-24 bg-white rounded-[40px] sm:rounded-[56px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      
+      <!-- Baris Kepala Seksyen -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-slateMuted mb-2">
+          HASIL KERJA & PRODUK
+        </p>
+        <div class="relative inline-block">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+            Projek & Bahan Digital
+          </h2>
+          <svg class="w-5 h-5 text-accentTerracotta absolute -top-1 -right-6" viewBox="0 0 24 24" fill="none">
+            <path d="M4 14L12 4M10 18L20 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Paparan Tepat 1 Projek yang Diberikan -->
+      <div class="max-w-xl mx-auto">
+        <article
+          onclick="openProjectModal(0)"
+          class="project-card group cursor-pointer bg-cream rounded-3xl p-5 border border-black/[0.04] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-float"
+        >
+          <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-pastelBlue mb-5">
+            <img
+              src="https://placehold.co/800x500/EBF3FA/1E1E1E?text=Bahan+Pembelajaran+Digital"
+              alt="Bahan Pembelajaran Digital"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="px-2 pb-2 flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold text-charcoal group-hover:text-accentTerracotta transition-colors">
+                Bahan Pembelajaran Digital
+              </h3>
+              <p class="text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Nota dan aktiviti yang saya sediakan untuk membantu pembelajaran kendiri.
+              </p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-white text-charcoal flex items-center justify-center shrink-0 shadow-xs group-hover:bg-charcoal group-hover:text-white transition-colors mt-1">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 6. SEPANDUK CTA (CARA HUBUNGI SAYA) ==================== -->
+  <section id="hubungi" class="py-20 px-4 sm:px-6 lg:px-10 bg-cream">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative bg-pastelSage rounded-[36px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center shadow-soft">
+        
+        <!-- Gambar Hiasan Kiri (Botani / Ruang Kerja) -->
+        <div class="lg:col-span-3 h-48 lg:h-full">
+          <img
+            src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=80"
+            alt="Hiasan Tumbuhan Minimalis"
+            onerror="this.src='https://placehold.co/500x400/DCE7E1/1E1E1E?text=Alam+Sekitar+%26+Tanaman'"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Kandungan Tengah & Butang WhatsApp / Emel -->
+        <div class="lg:col-span-7 p-8 sm:p-10 lg:py-12 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-lg">
+            <div class="inline-flex items-center gap-3">
+              <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-charcoal/70">
+                CARA HUBUNGI SAYA
+              </span>
+              <span class="w-8 h-[1.5px] bg-charcoal/30"></span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+              Mari Berhubung & Berkongsi Idea
+            </h2>
+            <p class="text-sm sm:text-[15px] text-slateMuted leading-relaxed">
+              Anda boleh menghubungi saya secara terus melalui WhatsApp atau e-mel di bawah.
+            </p>
+            <div class="pt-1 space-y-1 text-xs sm:text-sm font-medium text-charcoal">
+              <p>WhatsApp: <a href="https://wa.me/60132891984" target="_blank" rel="noopener noreferrer" class="underline hover:text-accentTerracotta">+60132891984</a></p>
+              <p>E-mel: <a href="mailto:ayushafizaz@gmail.com" class="underline hover:text-accentTerracotta">ayushafizaz@gmail.com</a></p>
+            </div>
+          </div>
+
+          <!-- Butang Pill Gelap dengan Percikan Kecil -->
+          <div class="relative shrink-0 self-start md:self-center flex flex-col gap-3">
+            <svg class="w-5 h-5 text-charcoal absolute -top-4 -right-3" viewBox="0 0 24 24" fill="none">
+              <path d="M5 14L11 5M11 16L18 9M14 20L21 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <a
+              href="https://wa.me/60132891984"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 bg-charcoal hover:bg-black text-white text-sm font-medium px-7 py-3.5 rounded-full transition-all shadow-sm hover:shadow-md active:scale-95"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Saya</span>
+            </a>
+            <a
+              href="mailto:ayushafizaz@gmail.com"
+              class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-pastelPeach text-charcoal text-sm font-medium px-7 py-3 rounded-full transition-all shadow-xs"
+            >
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Hantar Emel</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Nota Doodle Kanan -->
+        <div class="hidden lg:flex lg:col-span-2 justify-center items-center pr-6 select-none -rotate-6">
+          <p class="font-hand text-xl text-charcoal/80 text-center leading-tight">
+            Ilmu Dikongsi<br />Memberi Manfaat<br />Bersama ♡
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer id="footer" class="bg-white border-t border-black/5 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        
+        <!-- Kiri: Jenama & Nama Penuh -->
+        <div class="text-center md:text-left">
+          <a href="#utama" class="text-2xl font-bold tracking-tight text-charcoal">
+            Madam Ayu<span class="text-accentTerracotta">.</span>
+          </a>
+          <p class="text-xs text-slateMuted mt-1.5">
+            Ayushafiza Binti Zulkifly
+          </p>
+        </div>
+
+        <!-- Tengah: Pautan Pantas -->
+        <nav class="flex flex-wrap justify-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-slateMuted">
+          <a href="#utama" class="hover:text-charcoal transition-colors">Utama</a>
+          <a href="#tentang" class="hover:text-charcoal transition-colors">Tentang Saya</a>
+          <a href="#kepakaran" class="hover:text-charcoal transition-colors">Minat & Kemahiran</a>
+          <a href="#projek" class="hover:text-charcoal transition-colors">Hasil Kerja</a>
+          <a href="#hubungi" class="hover:text-charcoal transition-colors">Hubungi</a>
+        </nav>
+
+        <!-- Kanan: Hubungi Terus & Hak Cipta -->
+        <div class="flex flex-col items-center md:items-end gap-3">
+          <div class="flex items-center gap-4 text-charcoal text-xs font-medium">
+            <a href="https://wa.me/60132891984" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex items-center gap-1.5 hover:text-accentTerracotta transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>+60132891984</span>
+            </a>
+            <a href="mailto:ayushafizaz@gmail.com" aria-label="Email" class="inline-flex items-center gap-1.5 hover:text-accentTerracotta transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>ayushafizaz@gmail.com</span>
+            </a>
+          </div>
+          <p class="text-[11px] text-slateMuted">
+            © 2026 Ayushafiza Binti Zulkifly (Madam Ayu).
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PRATONTON PROJEK ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-float relative">
+      <button
+        onclick="closeProjectModal()"
+        aria-label="Tutup"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-pastelPeach flex items-center justify-center text-charcoal shadow-sm transition-colors"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="aspect-video bg-cream overflow-hidden">
+        <img id="modal-project-img" src="" alt="Pratonton Projek" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-project-cat" class="bg-pastelSage text-charcoal text-xs font-semibold px-3.5 py-1 rounded-full">
+            Hasil Kerja
+          </span>
+        </div>
+        <h3 id="modal-project-title" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Bahan Pembelajaran Digital
+        </h3>
+        <p id="modal-project-desc" class="text-sm sm:text-base text-slateMuted leading-relaxed">
+          Nota dan aktiviti yang saya sediakan untuk membantu pembelajaran kendiri.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-end gap-3">
+          <a
+            href="https://wa.me/60132891984"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-charcoal text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-black transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Tanya di WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SKRIP INTERAKTIF ==================== -->
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Data projek sebenar yang diberikan pengguna
+    const projectsData = [
+      {
+        title: 'Bahan Pembelajaran Digital',
+        category: 'Hasil Kerja & Bahan Digital',
+        image: 'https://placehold.co/800x500/EBF3FA/1E1E1E?text=Bahan+Pembelajaran+Digital',
+        description:
+          'Nota dan aktiviti yang saya sediakan untuk membantu pembelajaran kendiri.',
+      },
+    ];
+
+    // Toggle Menu Mudah Alih
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Modal Projek
+    const projectModal = document.getElementById('project-modal');
+    function openProjectModal(index) {
+      const item = projectsData[index];
+      document.getElementById('modal-project-img').src = item.image;
+      document.getElementById('modal-project-cat').textContent = item.category;
+      document.getElementById('modal-project-title').textContent = item.title;
+      document.getElementById('modal-project-desc').textContent = item.description;
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+    }
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    }
+
+    // Tutup modal apabila klik di luar kotak kandungan
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) {
+        closeProjectModal();
+      }
+    });
+  </script>
+</body>
+</html>
